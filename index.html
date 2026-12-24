@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YANZO AI - Video Generator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b14;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #20283a;
+}
+.logo{font-size:27px;font-weight:bold;color:#38bdf8}
+nav a{color:white;text-decoration:none;margin-left:20px}
+main{
+ max-width:900px;
+ margin:75px auto;
+ padding:20px;
+ text-align:center;
+}
+h1{font-size:48px;margin-bottom:12px}
+h1 span{color:#38bdf8}
+.sub{color:#9ca3af;margin-bottom:40px}
+.panel{
+ background:#111827;
+ border:1px solid #263449;
+ border-radius:18px;
+ padding:28px;
+ text-align:left;
+}
+label{display:block;margin:15px 0 10px}
+textarea{
+ width:100%;height:130px;
+ background:#080d19;color:white;
+ border:1px solid #334155;
+ border-radius:12px;
+ padding:15px;font-size:16px;
+ resize:vertical;
+}
+select,input{
+ background:#080d19;color:white;
+ border:1px solid #334155;
+ padding:12px;border-radius:9px;
+}
+.options{display:flex;gap:15px;flex-wrap:wrap}
+button{
+ width:100%;padding:17px;
+ margin-top:25px;
+ border:0;border-radius:12px;
+ background:#168cf5;color:white;
+ font-size:18px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#0871ce}
+#status{color:#38bdf8;text-align:center;margin-top:20px}
+#preview{max-width:100%;margin-top:15px;border-radius:12px}
+footer{text-align:center;color:#64748b;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">YANZO AI</div>
+<nav><a href="#">Home</a><a href="#create">Create</a></nav>
+</header>
+
+<main id="create">
+<h1>Create Videos with <span>AI</span></h1>
+<p class="sub">Turn your imagination into amazing videos.</p>
+
+<div class="panel">
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+
+<label>Upload an image (optional)</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" hidden>
+
+<label>Video settings</label>
+<div class="options">
+<select id="ratio">
+<option>16:9 Landscape</option>
+<option>9:16 Portrait</option>
+<option>1:1 Square</option>
+</select>
+<select id="quality">
+<option>Standard</option>
+<option>High Quality</option>
+</select>
+</div>
+
+<button onclick="generate()">✨ Generate Video</button>
+<p id="status"></p>
+</div>
+</main>
+
+<footer>© 2026 YANZO AI. All rights reserved.</footer>
+
+<script>
+document.getElementById("photo").onchange=function(){
+ const file=this.files[0];
+ if(file){
+  const img=document.getElementById("preview");
+  img.src=URL.createObjectURL(file);
+  img.hidden=false;
+ }
+};
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){
+  document.getElementById("status").innerText="Please describe your video first.";
+  return;
+ }
+ document.getElementById("status").innerText=
+ "Your interface is ready! Connect an AI video generation engine to create videos.";
+}
+</script>
+</body>
+</html>
